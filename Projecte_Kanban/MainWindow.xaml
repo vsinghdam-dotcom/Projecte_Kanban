@@ -44,12 +44,25 @@
         </Border>
 
         <Border Grid.Row="0" Grid.Column="3" BorderBrush="Black" BorderThickness="0,0,0,1">
-            <Button Content="+" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="20" Width="30" Height="34" />
+            <Button Content="+" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="20" Width="30" Height="34" Name="AgregarStatus"/>
         </Border>
         <Border Grid.Row="1" Grid.Column="3">
-            <StackPanel x:Name="Tool" Margin="0" />
+            <StackPanel x:Name="Tool" Margin="0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="35" />
+                        <RowDefinition Height="35" />
+                        <RowDefinition Height="35" />
+
+                    </Grid.RowDefinitions>
+                    
+                    <Button Grid.Row="0" Content="👤" Name="Responsable"></Button>
+                    <Button Grid.Row="1" Content="🗒" Name="Tasques"></Button>
+                    <Button Grid.Row="3" Content="🎨" Name="ColorBorderTasca"></Button>
+
+
+                </Grid>
+            </StackPanel>
         </Border>
-        
-        <StackPanel x:Name="Too" Grid.Row="1" Grid.Column="3" Margin="0" />
     </Grid>
 </Window> 
