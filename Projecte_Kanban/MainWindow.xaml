@@ -12,6 +12,7 @@
             <ColumnDefinition Width="*" />
             <ColumnDefinition Width="*" />
             <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="30" />
         </Grid.ColumnDefinitions>
         <Grid.RowDefinitions>
             <RowDefinition Height="35" />
@@ -19,27 +20,34 @@
         </Grid.RowDefinitions>
 
         <!-- Column 0: To Do -->
-        <Border Grid.Row="0" Grid.Column="0" BorderBrush="Gray" BorderThickness="0,0,1,1">
+        <Border Grid.Row="0" Grid.Column="0" BorderBrush="Black" BorderThickness="0,0,1,1">
             <Label Content="To Do" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="15" />
         </Border>
-        <Border Grid.Row="1" Grid.Column="0" BorderBrush="Gray" BorderThickness="0,0,1,0">
+        <Border Grid.Row="1" Grid.Column="0" BorderBrush="Black" BorderThickness="0,0,1,0">
             <StackPanel x:Name="ToDoPanel" Margin="5" />
         </Border>
 
         <!-- Column 1: In Progress -->
-        <Border Grid.Row="0" Grid.Column="1" BorderBrush="Gray" BorderThickness="0,0,1,1">
+        <Border Grid.Row="0" Grid.Column="1" BorderBrush="Black" BorderThickness="0,0,1,1">
             <Label Content="In Progress" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="15" />
         </Border>
-        <Border Grid.Row="1" Grid.Column="1" BorderBrush="Gray" BorderThickness="0,0,1,0">
+        <Border Grid.Row="1" Grid.Column="1" BorderBrush="Black" BorderThickness="0,0,1,0">
             <StackPanel x:Name="InProgressPanel" Margin="5" />
         </Border>
 
         <!-- Column 2: Done -->
-        <Border Grid.Row="0" Grid.Column="2" BorderBrush="Gray" BorderThickness="0,0,0,1">
+        <Border Grid.Row="0" Grid.Column="2" BorderBrush="Black" BorderThickness="0,0,1,1">
             <Label Content="Done" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="15" />
         </Border>
-        <Border Grid.Row="1" Grid.Column="2">
+        <Border Grid.Row="1" Grid.Column="2" BorderBrush="Black" BorderThickness="0,0,1,0">
             <StackPanel x:Name="DonePanel" Margin="5" />
+        </Border>
+
+        <Border Grid.Row="0" Grid.Column="3" BorderBrush="Black" BorderThickness="0,0,0,1">
+            <Label Content="+" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="15" />
+        </Border>
+        <Border Grid.Row="1" Grid.Column="3">
+            <StackPanel x:Name="Tool" Margin="0" />
         </Border>
     </Grid>
 </Window> 
