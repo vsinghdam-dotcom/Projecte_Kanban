@@ -20,6 +20,8 @@ namespace Projecte_Kanban
     /// </summary>
     public partial class MainWindow : Window
     {
+        public List<Responsable> LlistaResponsables { get; set; } = new List<Responsable>();
+
         public MainWindow()
         {
             InitializeComponent();
@@ -54,6 +56,16 @@ namespace Projecte_Kanban
         private void Tasques_Click(object sender, RoutedEventArgs e)
         {
 
+        }
+    }
+    public class Responsable
+    {
+        public string Nom { get; set; }
+        public string Gmail { get; set; }
+
+        public override string ToString()
+        {
+            return $"{Nom} ({Gmail})";
         }
     }
 }

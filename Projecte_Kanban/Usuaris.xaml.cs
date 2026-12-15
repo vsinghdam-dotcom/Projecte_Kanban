@@ -19,6 +19,8 @@ namespace Projecte_Kanban
     /// </summary>
     public partial class Usuaris : Window
     {
+        public Responsable NouResponsable { get; private set; }
+
         public Usuaris()
         {
             InitializeComponent();
