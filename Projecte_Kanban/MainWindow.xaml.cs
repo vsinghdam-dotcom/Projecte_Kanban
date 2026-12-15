@@ -34,7 +34,7 @@ namespace Projecte_Kanban
 
         private void Responsable_Click(object sender, RoutedEventArgs e)
         {
-            Usuaris finestraLateral = new Usuaris();
+            Usuaris finestraLateral = new Usuaris(LlistaResponsables);
             finestraLateral.Owner = this;
 
             finestraLateral.WindowStartupLocation = WindowStartupLocation.Manual;
@@ -46,11 +46,7 @@ namespace Projecte_Kanban
                 finestraLateral.Left = this.Left + this.Width - finestraLateral.Width - 70;
             }
 
-            if (finestraLateral.ShowDialog() == true)
-            {
-                LlistaResponsables.Add(finestraLateral.NouResponsable);
-                MessageBox.Show($"S'ha afegit a {finestraLateral.NouResponsable.Nom}!", "Correcte", MessageBoxButton.OK, MessageBoxImage.Information);
-            }
+            finestraLateral.ShowDialog();
         }
 
         private void Tasques_Click(object sender, RoutedEventArgs e)

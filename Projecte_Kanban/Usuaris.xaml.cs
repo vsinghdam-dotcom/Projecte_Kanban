@@ -1,38 +1,32 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
 
 namespace Projecte_Kanban
 {
-    /// <summary>
-    /// Interaction logic for Usuaris.xaml
-    /// </summary>
     public partial class Usuaris : Window
     {
-        public Responsable NouResponsable { get; private set; }
+        private List<Responsable> responsables;
 
-        public Usuaris()
+        public Usuaris(List<Responsable> llistaActual)
         {
             InitializeComponent();
-            TxtNom.Focus(); // Automatically puts the cursor in the Name box
+            responsables = llistaActual;
+            ActualitzarLlista();
+            TxtNom.Focus();
         }
 
-        private void BtnSave_Click(object sender, RoutedEventArgs e)
+        private void ActualitzarLlista()
+        {
+            LlistaBox.ItemsSource = null;
+            LlistaBox.ItemsSource = responsables;
+        }
+
+        private void BtnAdd_Click(object sender, RoutedEventArgs e)
         {
             string nom = TxtNom.Text.Trim();
             string gmail = TxtGmail.Text.Trim();
 
-            // Basic validation
             if (string.IsNullOrEmpty(nom) || string.IsNullOrEmpty(gmail))
             {
                 MessageBox.Show("Si us plau, omple el nom i el Gmail.", "Camps buits", MessageBoxButton.OK, MessageBoxImage.Warning);
@@ -45,15 +39,30 @@ namespace Projecte_Kanban
                 return;
             }
 
-            // Create the object and close with DialogResult = true
-            NouResponsable = new Responsable { Nom = nom, Gmail = gmail };
-            this.DialogResult = true;
-            this.Close();
+            responsables.Add(new Responsable { Nom = nom, Gmail = gmail });
+            ActualitzarLlista();
+
+            // Netegem els camps per si en vols afegir un altre seguit
+            TxtNom.Clear();
+            TxtGmail.Clear();
+            TxtNom.Focus();
         }
 
-        private void BtnCancel_Click(object sender, RoutedEventArgs e)
+        private void BtnDelete_Click(object sender, RoutedEventArgs e)
         {
-            this.DialogResult = false;
+            if (LlistaBox.SelectedItem is Responsable seleccionat)
+            {
+                responsables.Remove(seleccionat);
+                ActualitzarLlista();
+            }
+            else
+            {
+                MessageBox.Show("Selecciona primer una persona de la llista per esborrar-la.", "Cap selecció", MessageBoxButton.OK, MessageBoxImage.Information);
+            }
+        }
+
+        private void BtnClose_Click(object sender, RoutedEventArgs e)
+        {
             this.Close();
         }
     }
