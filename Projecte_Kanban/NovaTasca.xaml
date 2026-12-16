@@ -1,0 +1,65 @@
+﻿<Window x:Class="Projecte_Kanban.NovaTascaWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Gestió de Tasques" SizeToContent="Height" Width="500"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize"
+        Background="#F4F5F7" FontFamily="Segoe UI">
+
+    <Grid Margin="10">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="10" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="38" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- ESQUERRA: Llista de tasques actuals -->
+        <Border Grid.Row="0" Grid.Column="0" Background="#E5E8E8" BorderBrush="#CCCCCC" BorderThickness="1">
+            <Label Content="Tasques Actuals" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="13" FontWeight="SemiBold" Foreground="#2C3E50" />
+        </Border>
+        <Border Grid.Row="1" Grid.Column="0" Background="White" BorderBrush="#CCCCCC" BorderThickness="1,0,1,1" Padding="8">
+            <DockPanel>
+                <Button DockPanel.Dock="Bottom" Content="Esborrar" Click="BtnDelete_Click" Height="28" Background="#FADBD8" BorderBrush="#CCCCCC" Foreground="#78281F" FontWeight="SemiBold" />
+                <ListBox x:Name="LlistaTasquesBox" Margin="0,0,0,8" BorderBrush="#CCCCCC" />
+            </DockPanel>
+        </Border>
+
+        <!-- DRETA: Formulari per crear nova tasca -->
+        <Border Grid.Row="0" Grid.Column="2" Background="#FCF3CF" BorderBrush="#CCCCCC" BorderThickness="1">
+            <Label Content="Nova Tasca" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="13" FontWeight="SemiBold" Foreground="#7D6608" />
+        </Border>
+        <Border Grid.Row="1" Grid.Column="2" Background="White" BorderBrush="#CCCCCC" BorderThickness="1,0,1,1" Padding="10">
+            <StackPanel>
+                <Label Content="Nom:" Padding="0,0,0,2" />
+                <TextBox x:Name="TxtTitol" Height="25" Margin="0,0,0,6" />
+
+                <Label Content="Descripció:" Padding="0,0,0,2" />
+                <TextBox x:Name="TxtDescripcio" Height="40" TextWrapping="Wrap" Margin="0,0,0,6" />
+
+                <Label Content="Responsable:" Padding="0,0,0,2" />
+                <ComboBox x:Name="CmbResponsable" Height="25" Margin="0,0,0,6" />
+
+                <Label Content="Prioritat:" Padding="0,0,0,2" />
+                <ComboBox x:Name="CmbPrioritat" Height="25" SelectedIndex="1" Margin="0,0,0,6">
+                    <ComboBoxItem Content="Baixa" />
+                    <ComboBoxItem Content="Mitjana" />
+                    <ComboBoxItem Content="Alta" />
+                </ComboBox>
+
+                <Label Content="Color:" Padding="0,0,0,2" />
+                <ComboBox x:Name="CmbColor" Height="25" SelectedIndex="0" Margin="0,0,0,12">
+                    <ComboBoxItem Content="Blau" Tag="#D6EAF8" />
+                    <ComboBoxItem Content="Vermell" Tag="#FADBD8" />
+                    <ComboBoxItem Content="Verd" Tag="#D5F5E3" />
+                    <ComboBoxItem Content="Groc" Tag="#FCF3CF" />
+                    <ComboBoxItem Content="Blanc" Tag="#FFFFFF" />
+                </ComboBox>
+
+                <Button Content="Agregar" Click="BtnAdd_Click" Height="28" Background="#D5F5E3" BorderBrush="#CCCCCC" Foreground="#186A3B" FontWeight="SemiBold" />
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

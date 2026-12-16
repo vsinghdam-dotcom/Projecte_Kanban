@@ -20,7 +20,7 @@
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
-        <!-- Column 0: To Do -->
+        <!-- To Do -->
         <Border Grid.Row="0" Grid.Column="0" Background="#FADBD8" BorderBrush="#CCCCCC" BorderThickness="1,1,1,1" Margin="4,0,4,0">
             <Label Content="To Do" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="15" FontWeight="SemiBold" Foreground="#78281F" />
         </Border>
@@ -28,7 +28,7 @@
             <StackPanel x:Name="ToDoPanel" Margin="8" />
         </Border>
 
-        <!-- Column 1: In Progress -->
+        <!-- In Progress -->
         <Border Grid.Row="0" Grid.Column="1" Background="#FCF3CF" BorderBrush="#CCCCCC" BorderThickness="1,1,1,1" Margin="4,0,4,0">
             <Label Content="In Progress" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="15" FontWeight="SemiBold" Foreground="#7D6608" />
         </Border>
@@ -36,7 +36,7 @@
             <StackPanel x:Name="InProgressPanel" Margin="8" />
         </Border>
 
-        <!-- Column 2: Done -->
+        <!-- Done -->
         <Border Grid.Row="0" Grid.Column="2" Background="#D5F5E3" BorderBrush="#CCCCCC" BorderThickness="1,1,1,1" Margin="4,0,4,0">
             <Label Content="Done" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="15" FontWeight="SemiBold" Foreground="#186A3B" />
         </Border>
@@ -44,7 +44,7 @@
             <StackPanel x:Name="DonePanel" Margin="8" />
         </Border>
 
-        <!-- Column 3: Eines -->
+        <!-- Eines -->
         <Border Grid.Row="0" Grid.Column="3" Background="#E5E8E8" BorderBrush="#CCCCCC" BorderThickness="1,1,1,1" Margin="4,0,0,0">
             <Button Content="+" FontSize="18" FontWeight="Bold" Name="AgregarStatus" Background="Transparent" BorderThickness="0" Click="AgregarStatus_Click"/>
         </Border>
@@ -52,7 +52,6 @@
             <StackPanel x:Name="Tool">
                 <Grid>
                     <Grid.RowDefinitions>
-                        <RowDefinition Height="38" />
                         <RowDefinition Height="38" />
                         <RowDefinition Height="38" />
                     </Grid.RowDefinitions>

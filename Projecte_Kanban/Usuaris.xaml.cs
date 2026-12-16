@@ -42,7 +42,6 @@ namespace Projecte_Kanban
             responsables.Add(new Responsable { Nom = nom, Gmail = gmail });
             ActualitzarLlista();
 
-            // Netegem els camps per si en vols afegir un altre seguit
             TxtNom.Clear();
             TxtGmail.Clear();
             TxtNom.Focus();
